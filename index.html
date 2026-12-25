@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gieo quẻ Đinh Mùi 2027</title>
+<meta name="claude:search" content="Trò chơi gieo quẻ đầu năm Đinh Mùi 2027 bằng tiếng Việt: chọn chủ đề tiền bạc, tình duyên, công việc hay sức khỏe, lắc điện thoại hoặc chạm vào ống xăm để một thẻ rơi ra. Kết quả là hạng quẻ Lộc, Đại Lộc hoặc Dê Vàng, hai câu thơ lục bát và lời khuyên vui của chú dê. Giao diện đỏ son, vàng nghệ trên nền giấy dó kiểu tranh dân gian, có nhạc nền ngũ cung, đếm ngược đến Tết, lưu ảnh quẻ và rủ bạn chơi. Còn gọi là xin xăm, rút quẻ đầu năm, bói vui ngày Tết.">
+<meta name="description" content="Gieo quẻ vui đầu năm Đinh Mùi 2027: lắc ống xăm, nhận quẻ Lộc, Đại Lộc hay Dê Vàng cùng lời khuyên của chú dê.">
+<meta name="theme-color" content="#b8261b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Gieo quẻ đầu năm Đinh Mùi 2027">
+<meta property="og:description" content="Lắc ống xăm, nhận quẻ Lộc, Đại Lộc hay Dê Vàng cùng lời khuyên vui của chú dê. Gieo thử xem năm mới của bạn thế nào!">
+<!-- Ảnh xem trước cho Facebook: đưa og-image.png lên cùng thư mục với trang,
+     rồi bỏ dấu chú thích ở 4 dòng dưới và thay địa chỉ bằng tên miền thật (Facebook cần địa chỉ đầy đủ).
+<meta property="og:image" content="https://ten-mien-cua-ban/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ten-mien-cua-ban/"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,800;1,600&family=Pattaya&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3e5c6,#1c110c);
+--paper:light-dark(#fcf4e2,#2a1a12);
+--ink:light-dark(#2e1a10,#f6e7c9);
+--soft:light-dark(#6e4c33,#d2b68e);
+--red:light-dark(#b8261b,#e5573f);
+--band:light-dark(#b8261b,#7a170f);
+--bandink:#fff3d6;
+--gold:light-dark(#e09d12,#f2b632);
+--line:light-dark(#dcc596,#4d3123);
+--tile:light-dark(#fff9ec,#352219);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+height:100%;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.band{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.disp{font-family:Pattaya,"Be Vietnam Pro",cursive;font-weight:400}
+
+/* header */
+header{background:var(--band);color:var(--bandink);display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:4px;position:relative;flex:none;z-index:2}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;
+background:radial-gradient(circle at 10px 0,var(--band) 9px,transparent 10px) 0 0/20px 10px repeat-x}
+header .brand{display:flex;align-items:center;gap:10px;font-size:19px}
+header .brand svg{width:30px;height:30px;flex:none}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,243,214,.5);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--bandink)}
+.icon-btn svg{width:22px;height:22px}
+.tools{display:flex;gap:8px}
+.icon-btn .off{display:none}.muted #mute .on,.nomusic #music .on{display:none}.muted #mute .off,.nomusic #music .off{display:block}
+.muted #music{opacity:.45}
+
+/* stage */
+main{flex:1 1 0;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;width:100%;max-width:1180px;margin:0 auto;padding-top:14px;padding-bottom:10px}
+@media(min-width:880px){main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:40px;padding-block:24px}}
+
+.art{position:relative;flex:1 1 0;min-height:120px}
+@media(min-width:880px){.art{height:min(70vh,560px)}}
+.art .scene{position:absolute;inset:0;width:100%;height:100%}
+.art #tube{position:absolute;left:50%;bottom:4%;height:86%;transform:translateX(-38%);cursor:pointer;transform-origin:50% 92%;-webkit-tap-highlight-color:transparent}
+.art .goat{position:absolute;left:2%;bottom:0;height:52%;transform-origin:50% 100%}
+.art .goat svg{height:100%;width:auto;display:block}
+@media(max-width:879px){.res .art{display:none}}
+.gold .art .sun{fill:var(--gold)}
+
+#tube:focus{outline:none}
+#tube:focus-visible{outline:3px dashed var(--gold);outline-offset:6px;border-radius:14px}
+#tube.shake{animation:shake .16s ease-in-out 8 alternate}
+#tube.shake #sticks{animation:rattle .08s linear 16 alternate}
+@keyframes shake{from{transform:translateX(-38%) rotate(-9deg)}to{transform:translateX(-38%) rotate(9deg) translateY(-4px)}}
+@keyframes rattle{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+#tube{overflow:visible}
+#pop{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+#tube.out .popwrap{clip-path:url(#outside)}
+#tube.landed .popwrap{clip-path:none}
+#tube.out #pop{animation:pop 1s cubic-bezier(.3,.7,.4,1) forwards}
+@keyframes pop{0%{opacity:1;transform:translateY(40px)}40%{opacity:1;transform:translateY(-62px) rotate(6deg)}100%{opacity:1;transform:translate(60px,146px) rotate(80deg)}}
+.goat.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+
+/* panel */
+.panel{flex:none;background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:clamp(16px,3.5vw,30px);box-shadow:0 10px 0 -4px var(--line);position:relative}
+.step{display:none}.step.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+h1{font-size:clamp(30px,7.5vw,50px);line-height:1.05;margin:0 0 6px;color:var(--red)}
+h2{font-size:clamp(24px,5.5vw,32px);line-height:1.1;margin:0 0 4px;color:var(--red)}
+p{margin:0 0 10px}
+.lead{color:var(--soft);font-size:16px}
+@media(max-width:879px) and (max-height:760px){.opt{display:none}}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.count div{background:var(--band);color:var(--bandink);border-radius:12px;padding:7px 4px 5px;text-align:center}
+.count b{display:block;font-size:clamp(22px,6vw,34px);line-height:1;font-variant-numeric:tabular-nums;font-weight:800}
+.count span{font-size:13px;opacity:.9}
+.count-note{font-size:13px;color:var(--soft);margin-bottom:12px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input[type=text]{width:100%;min-height:48px;font-size:16px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--tile)}
+input[type=text]:focus{border-color:var(--gold);outline:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 22px;border-radius:999px;border:0;background:var(--red);color:#fff6e2;font-weight:800;font-size:17px;cursor:pointer;text-decoration:none;box-shadow:0 4px 0 #6d120b;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #6d120b}
+.btn.alt{background:var(--gold);color:#3a2216;box-shadow:0 4px 0 #9a6a07}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--line)}
+.btn svg{width:20px;height:20px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.row .btn.half{flex:1 1 0;padding-inline:8px;font-size:15px;gap:6px;white-space:nowrap}
+.row .btn.half svg{width:18px;height:18px}
+.btn.fb{flex:none;width:50px;padding:0;background:#1877f2;box-shadow:0 4px 0 #0d4fa8}
+.btn.fb:active{box-shadow:0 1px 0 #0d4fa8}
+.btn.fb svg{width:24px;height:24px}
+@media(max-width:420px){.row .btn.half svg{display:none}}
+.center{justify-content:center}
+.wide{width:100%}
+.link{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px;font-size:15px}
+
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.topic span{display:grid;line-height:1.25}
+.topic{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:10px 12px;min-height:64px;border-radius:18px;border:2px solid var(--line);background:var(--tile);cursor:pointer;transition:transform .15s,border-color .15s}
+.topic:hover{border-color:var(--gold);transform:translateY(-2px)}
+.topic svg{width:28px;height:28px;flex:none}
+.topic b{font-size:17px;white-space:nowrap}
+.topic small{white-space:nowrap}
+.topic small{font-size:13px;color:var(--soft)}
+.topic.done small{color:var(--red);font-weight:600}
+
+.hint{display:flex;gap:10px;align-items:center;background:var(--tile);border:2px dashed var(--line);border-radius:14px;padding:10px 12px;margin:8px 0 2px;font-size:15px;color:var(--soft)}
+.hint svg{width:34px;height:34px;flex:none}
+
+/* result */
+.card{text-align:center}
+.rhead{display:flex;gap:12px;align-items:center;text-align:left;margin-bottom:8px}
+.rhead p{margin:0}
+.seal{flex:none;width:clamp(92px,26vw,120px);aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff3d6;display:grid;place-items:center;text-align:center;font-size:30px;line-height:1;box-shadow:inset 0 0 0 5px var(--red),inset 0 0 0 8px #f6d58a;transform:rotate(-6deg)}
+.seal.dai,.seal.vang{font-size:24px}
+.gold .seal{background:linear-gradient(135deg,#ffd75e,#e09d12);color:#7a170f;box-shadow:inset 0 0 0 5px #e09d12,inset 0 0 0 8px #fff3c0,0 0 0 6px rgba(242,182,50,.35);animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:inset 0 0 0 5px #e09d12,inset 0 0 0 8px #fff3c0,0 0 0 16px rgba(242,182,50,.15)}}
+.meta{font-size:14px;color:var(--soft);font-weight:600}
+.qname{font-size:clamp(24px,6vw,34px);color:var(--ink);margin:2px 0 0;line-height:1.15}
+.poem{font-weight:600;font-style:italic;font-size:clamp(17px,4.3vw,20px);line-height:1.5;border-block:2px solid var(--line);padding:8px 2px;margin-bottom:10px}
+.poem span{display:block}
+.say{display:flex;gap:10px;align-items:flex-end;text-align:left}
+.say .mini{width:50px;flex:none}
+.say .mini svg{width:100%;height:auto;display:block}
+.bubble{background:var(--tile);border:2px solid var(--line);border-radius:18px 18px 18px 4px;padding:8px 11px;font-size:15px;line-height:1.4}
+.bubble b{color:var(--red)}
+.note{font-size:13px;color:var(--red);font-weight:600;margin:6px 0 0}
+.greet{font-size:14px;color:var(--soft)}
+
+footer{background:var(--band);color:var(--bandink);text-align:center;padding-block:6px 8px;font-size:13px;position:relative;margin-top:10px;flex:none}
+@media(max-width:600px){.wish{display:none}}
+footer::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;
+background:radial-gradient(circle at 10px 10px,var(--band) 9px,transparent 10px) 0 0/20px 10px repeat-x}
+footer p{margin:0}
+
+/* modal, toast, confetti */
+.modal{position:fixed;inset:0;background:rgba(20,10,6,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal.on{display:flex}
+.modal .box{background:var(--paper);border-radius:20px;padding:16px;max-width:420px;width:100%;max-height:100%;overflow:auto;text-align:center}
+.modal img{width:100%;max-height:60vh;object-fit:contain;border-radius:12px;display:block;background:#f3e5c6}
+.modal p{font-size:14px;color:var(--soft);margin:10px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:#2e1a10;color:#fff3d6;padding:12px 18px;border-radius:999px;font-size:15px;opacity:0;transition:.3s;z-index:30;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.coin{position:fixed;top:-30px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff1b0,#f2b632 45%,#c27a08);box-shadow:inset 0 0 0 2px #a96a06;z-index:15;pointer-events:none;animation:fall var(--d) linear var(--w) forwards}
+.coin::after{content:"";position:absolute;inset:32%;border:2px solid #a96a06;border-radius:2px}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(720deg)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (prefers-reduced-motion: reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+#tube.out #pop{opacity:1;transform:translate(60px,146px) rotate(80deg)}
+}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="brand disp">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#f2b632"/><rect x="14" y="14" width="12" height="12" rx="1" fill="#b8261b"/><circle cx="20" cy="20" r="14" fill="none" stroke="#b8261b" stroke-width="2"/></svg>
+    <span>Quẻ Đinh Mùi</span>
+  </div>
+  <div class="tools">
+  <button class="icon-btn" id="music" aria-label="Tắt nhạc nền" aria-pressed="false">
+    <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg>
+    <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/><path d="M3 3l18 18"/></svg>
+  </button>
+  <button class="icon-btn" id="mute" aria-label="Tắt âm thanh" aria-pressed="false">
+    <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+    <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+  </button>
+  </div>
+</header>
+
+<main class="band">
+  <div class="art" aria-hidden="false">
+    <svg class="scene" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <circle class="sun" cx="270" cy="130" r="92" fill="var(--red)" opacity=".9"/>
+      <g fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" opacity=".85">
+        <path d="M40 120c0-18 26-18 26 0 0-12 18-12 18 0h40"/>
+        <path d="M300 240c0-16 24-16 24 0 0-10 16-10 16 0h38"/>
+        <path d="M150 70h40c0-12 16-12 16 0 0-16 22-16 22 0"/>
+      </g>
+      <ellipse cx="200" cy="384" rx="196" ry="26" fill="var(--line)" opacity=".7"/>
+      <g fill="var(--gold)" opacity=".9">
+        <path d="M60 330c4-14 18-14 22 0-6 4-16 4-22 0z"/><path d="M340 326c4-12 16-12 20 0-6 4-14 4-20 0z"/>
+      </g>
+    </svg>
+    <div class="goat bob" id="goatArt"></div>
+    <svg id="tube" viewBox="0 0 180 260" role="button" tabindex="0" aria-label="Ống xăm, chạm để gieo quẻ">
+      <defs>
+        <linearGradient id="lac" x1="0" x2="1">
+          <stop offset="0" stop-color="#e2452f"/><stop offset="1" stop-color="#8f1a12"/>
+        </linearGradient>
+        <linearGradient id="bam" x1="0" x2="1">
+          <stop offset="0" stop-color="#f6dc9c"/><stop offset="1" stop-color="#d6ab5c"/>
+        </linearGradient>
+        <clipPath id="outside"><path clip-rule="evenodd" d="M-200-200H400V500H-200Z M35 84H145V244H35Z"/></clipPath>
+      </defs>
+      <ellipse cx="94" cy="250" rx="66" ry="8" fill="#3a2216" opacity=".2"/>
+      <ellipse cx="90" cy="82" rx="55" ry="13" fill="#4a0f0a"/>
+      <g id="sticks" stroke="#3a2216" stroke-width="2.5">
+        <g transform="rotate(-12 60 140)"><rect x="54" y="22" width="11" height="120" rx="4" fill="url(#bam)"/><rect x="54" y="22" width="11" height="18" rx="4" fill="#b8261b"/></g>
+        <g transform="rotate(-6 75 140)"><rect x="68" y="12" width="11" height="130" rx="4" fill="url(#bam)"/><rect x="68" y="12" width="11" height="18" rx="4" fill="#b8261b"/></g>
+        <g transform="rotate(4 104 140)"><rect x="100" y="16" width="11" height="126" rx="4" fill="url(#bam)"/><rect x="100" y="16" width="11" height="18" rx="4" fill="#b8261b"/></g>
+        <g transform="rotate(11 120 140)"><rect x="114" y="26" width="11" height="116" rx="4" fill="url(#bam)"/><rect x="114" y="26" width="11" height="18" rx="4" fill="#b8261b"/></g>
+        <g transform="rotate(-1 90 140)"><rect x="84" y="40" width="11" height="104" rx="4" fill="url(#bam)"/><rect x="84" y="40" width="11" height="18" rx="4" fill="#b8261b"/></g>
+      </g>
+      <path d="M35 82h110v148a14 14 0 0 1-14 14H49a14 14 0 0 1-14-14z" fill="url(#lac)" stroke="#3a2216" stroke-width="3"/>
+      <path d="M35 82a55 13 0 0 0 110 0" fill="none" stroke="#f2b632" stroke-width="6"/>
+      <rect x="35" y="102" width="110" height="9" fill="#f2b632"/>
+      <rect x="35" y="214" width="110" height="9" fill="#f2b632"/>
+      <rect x="48" y="118" width="9" height="90" rx="4" fill="#fff" opacity=".22"/>
+      <circle cx="90" cy="162" r="32" fill="#f2b632" stroke="#3a2216" stroke-width="2.5"/>
+      <circle cx="90" cy="162" r="25" fill="none" stroke="#b8261b" stroke-width="2.5"/>
+      <text x="90" y="172" text-anchor="middle" font-family="Pattaya, cursive" font-size="25" fill="#b8261b">Lộc</text>
+      <g class="popwrap">
+        <g id="pop"><rect x="84" y="30" width="13" height="120" rx="4" fill="url(#bam)" stroke="#3a2216" stroke-width="2.5"/><rect x="84" y="30" width="13" height="22" rx="4" fill="#b8261b" stroke="#3a2216" stroke-width="2.5"/></g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="panel" aria-live="polite">
+    <section class="step on" id="s-intro">
+      <h1 class="disp">Gieo quẻ đầu năm Đinh Mùi 2027</h1>
+      <p class="lead opt">Năm con dê đang gõ cửa. Thành tâm một chút, lắc ống xăm một cái, xem năm mới mang lộc gì cho bạn.</p>
+      <div class="count" id="count" aria-label="Đếm ngược đến Tết">
+        <div><b id="cd-d">00</b><span>ngày</span></div>
+        <div><b id="cd-h">00</b><span>giờ</span></div>
+        <div><b id="cd-m">00</b><span>phút</span></div>
+        <div><b id="cd-s">00</b><span>giây</span></div>
+      </div>
+      <p class="count-note" id="countNote">đến giao thừa, 00:00 ngày 6/2/2027 (giờ Việt Nam)</p>
+      <form id="introForm">
+        <label for="name">Tên bạn (không bắt buộc)</label>
+        <input type="text" id="name" maxlength="24" autocomplete="nickname" placeholder="Ví dụ: Lan, anh Tư, bé Bơ">
+        <div class="row"><button class="btn wide" type="submit">Vào gieo quẻ</button></div>
+      </form>
+    </section>
+
+    <section class="step" id="s-topic">
+      <h2 class="disp" id="topicTitle">Bạn muốn hỏi chuyện gì?</h2>
+      <p class="lead opt">Mỗi chủ đề được gieo một quẻ mỗi ngày.</p>
+      <div class="topics" id="topics"></div>
+      <div class="row"><button class="link" type="button" data-go="intro">Quay lại</button></div>
+    </section>
+
+    <section class="step" id="s-shake">
+      <h2 class="disp" id="shakeTitle">Gieo quẻ</h2>
+      <p class="lead">Nhắm mắt, khấn thầm điều mong ước, rồi lắc máy hoặc chạm vào ống xăm.</p>
+      <div class="hint" id="hint">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="13" y="6" width="14" height="28" rx="3"/><path d="M6 14c-2 4-2 8 0 12M34 14c2 4 2 8 0 12"/></svg>
+        <span id="hintText">Chạm vào ống xăm hoặc bấm nút bên dưới để gieo.</span>
+      </div>
+      <div class="row">
+        <button class="btn wide" type="button" id="drawBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 9l-5 4.5L17.5 21 12 17.3 6.5 21 8 13.5 3 9l6.6-.4z"/></svg>
+          Gieo quẻ
+        </button>
+        <button class="link" type="button" data-go="topic">Chọn chủ đề khác</button>
+      </div>
+    </section>
+
+    <section class="step card" id="s-result">
+      <div class="rhead">
+        <div class="seal disp" id="seal">Lộc</div>
+        <div><p class="greet" id="greet"></p><h2 class="qname disp" id="qname"></h2><p class="meta" id="meta"></p></div>
+      </div>
+      <div class="poem" id="poem"></div>
+      <div class="say">
+        <div class="mini" id="goatMini"></div>
+        <div class="bubble"><b>Dê nhắn:</b> <span id="advice"></span></div>
+      </div>
+      <p class="note" id="again" hidden>Hôm nay đã gieo chủ đề này, mai gieo tiếp nhé!</p>
+      <div class="row">
+        <button class="btn half" type="button" id="saveBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          Lưu ảnh quẻ
+        </button>
+        <button class="btn alt half" type="button" id="shareBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg>
+          Rủ bạn gieo
+        </button>
+        <a class="btn fb" id="fbBtn" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener" aria-label="Chia sẻ quẻ lên Facebook" title="Chia sẻ lên Facebook">
+          <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg>
+        </a>
+      </div>
+      <div class="row center" style="margin-top:4px"><button class="link" type="button" data-go="topic">Gieo chủ đề khác</button></div>
+    </section>
+  </div>
+</main>
+
+<footer class="band">
+  <p>Quẻ vui, không phải lời tiên đoán.<span class="wish"> Chúc bạn năm Đinh Mùi an khang, vạn sự như ý!</span></p>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="box">
+    <h2 class="disp" id="modalTitle" style="font-size:26px">Ảnh quẻ của bạn</h2>
+    <img id="shot" alt="Ảnh quẻ đầu năm">
+    <p id="modalHint">Trên điện thoại: nhấn giữ vào ảnh để lưu.</p>
+    <div class="row" style="justify-content:center">
+      <a class="btn" id="dl" download="que-dinh-mui-2027.png" href="#">Tải ảnh</a>
+      <button class="btn alt" type="button" id="shareImg" hidden>Gửi ảnh</button>
+      <button class="btn ghost" type="button" id="closeModal">Đóng</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---------- Nội dung: 40 quẻ ---------- */
+// [hạng, tên quẻ, câu 6, câu 8, lời dê]
+const TOPICS = {
+  tien: {name:'Tiền bạc', icon:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#f2b632" stroke="#3a2216" stroke-width="2.5"/><circle cx="20" cy="20" r="12" fill="none" stroke="#b8261b" stroke-width="2"/><rect x="15" y="15" width="10" height="10" rx="1" fill="#b8261b"/></svg>', items:[
+    ['loc','Heo đất no tròn','Đầu năm heo đất vui cười,','Bỏ vào ít một, tháng mười thành hai.','Mở một tài khoản tiết kiệm riêng và cài chuyển tự động 10% lương ngay ngày lương về. Tiền không nằm trong ví thì khó tiêu.'],
+    ['loc','Ví dày bánh chưng','Ví ai dày tựa bánh chưng,','Mở ra toàn lộc, nhìn mừng cả năm.','Ghi lại mọi khoản chi trong 30 ngày đầu năm. Thấy rõ tiền đi đâu là cách nhanh nhất để ví dày thêm.'],
+    ['loc','Lương thưởng thành đôi','Tháng giêng lương vội về nhà,','Lì xì đón cửa, thế là thành đôi.','Tiền thưởng Tết nên chia ba: một phần trả nợ hoặc để dành, một phần lo cho gia đình, một phần tự thưởng cho mình.'],
+    ['loc','Buôn may bán đắt','Bán buôn đắt tựa tôm tươi,','Khách vào mười lượt, chín người mua thêm.','Khách quen là vốn quý nhất. Một lời cảm ơn hay món quà nhỏ dịp Tết giữ chân khách tốt hơn giảm giá.'],
+    ['loc','Gieo hạt gặt vàng','Ống tre góp nhặt từng xu,','Xuân gieo hạt nhỏ, mùa thu gặt vàng.','Đặt một mục tiêu cụ thể cho năm 2027, như để dành đủ 6 tháng chi tiêu. Có con số rõ ràng thì dễ giữ kỷ luật.'],
+    ['loc','Quý nhân mách nước','Ra đường gặp kẻ tâm giao,','Một lời mách nước, dẫn vào nguồn thu.','Giữ liên lạc với bạn cũ, đồng nghiệp cũ. Nhiều cơ hội tốt đến từ một lời giới thiệu hơn là từ tin tuyển dụng.'],
+    ['dai','Lộc gõ cửa nhà','Sáng ra lộc gõ cửa nhà,','Mở ra một lộc, hóa ra lộc mười.','Năm nay có thêm nguồn thu. Tìm hiểu kỹ trước khi nhận việc tay trái, và cảnh giác với lời mời lợi nhuận cao bất thường.'],
+    ['dai','Thuyền đầy cá bạc','Thuyền ai về bến chiều xuân,','Khoang đầy cá bạc, nặng dần mạn ghe.','Chỉ đầu tư vào thứ mình hiểu, bằng tiền nhàn rỗi. Có quỹ dự phòng rồi hãy tính chuyện sinh lời.'],
+    ['dai','Mai vàng trổ lộc','Mai vàng nở sáng hiên nhà,','Mỗi bông một lộc, nở ra trăm cành.','Trả nợ thẻ tín dụng đúng hạn và giữ các khoản bảo hiểm cần thiết. Nền tài chính chắc thì lộc mới ở lại lâu.'],
+    ['vang','Dê Vàng ôm hũ','Dê vàng ôm hũ bạc tiền,','Gặm đâu ra lộc, bước liền nở hoa.','Quẻ hiếm lắm đó! Năm nay tài lộc vượng. Lộc nhiều thì càng nên chia cho gia đình và người khó khăn, phúc sẽ quay về.']
+  ]},
+  tinh: {name:'Tình duyên', icon:'<svg viewBox="0 0 40 40"><path d="M20 34S5 25 5 14.5A7.5 7.5 0 0 1 20 11a7.5 7.5 0 0 1 15 3.5C35 25 20 34 20 34z" fill="#e5573f" stroke="#3a2216" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 14a4 4 0 0 1 4-4" stroke="#fff3d6" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>', items:[
+    ['loc','Tơ hồng se nhẹ','Tơ hồng ai buộc chân xinh,','Đầu xuân bước nhẹ, gặp mình mình thương.','Người hợp mình thường đến qua bạn bè và những hoạt động mình thật sự thích. Năm nay hãy nhận lời đi chơi nhiều hơn.'],
+    ['loc','Tin nhắn giao thừa','Giao thừa điện thoại reo vang,','Một dòng chúc Tết rộn ràng tim ai.','Chủ động hỏi han trước, đừng chờ người kia nhắn. Một lời chúc Tết chân thành có thể mở ra cả câu chuyện dài.'],
+    ['loc','Bánh chưng chia đôi','Bánh chưng ta cắt làm hai,','Phần nhân nhiều thịt nhường ai, ai cười.','Thương nhau thể hiện ở việc nhỏ: chia việc nhà công bằng, nhớ ngày quan trọng của nhau, nói lời cảm ơn mỗi ngày.'],
+    ['loc','Hẹn hò hoa đào','Xuân về phố nở hoa đào,','Hẹn nhau một bữa, ngọt ngào cả năm.','Dành riêng một buổi mỗi tuần cho hai người và cất điện thoại đi. Thời gian trọn vẹn quý hơn món quà đắt tiền.'],
+    ['loc','Bếp ấm nhà vui','Nhà ai bếp lửa đỏ hồng,','Nồi canh hai đứa, vợ chồng thêm thương.','Có bất đồng thì nói thẳng nhưng nhẹ nhàng, lúc cả hai đã bình tĩnh. Đừng để chuyện nhỏ qua đêm thành chuyện lớn.'],
+    ['loc','Thương mình trước đã','Một mình cũng chẳng sao đâu,','Thương mình cho đủ, mai sau thương người.','Độc thân là lúc tốt để chăm sóc bản thân, học điều mới và hiểu rõ mình muốn gì. Hiểu mình rồi sẽ chọn đúng người.'],
+    ['dai','Duyên đến tận thềm','Gió xuân thổi lối qua thềm,','Duyên ai gõ cửa, ngọt mềm như mơ.','Năm nay dễ gặp người hợp ý. Cứ cởi mở làm quen, nhưng tìm hiểu từ từ, nhất là khi quen qua mạng.'],
+    ['dai','Đôi chim chung cành','Đôi chim chung một cành mai,','Hót chung một khúc, dài dài xuân sang.','Cùng nhau đặt một mục tiêu chung cho năm mới, như một chuyến đi hay khoản tiết kiệm chung. Có việc chung thì càng gắn bó.'],
+    ['dai','Trầu cau đầu ngõ','Trầu cau ai đã têm rồi,','Chờ xuân sang ngõ, đôi môi thắm hồng.','Trước khi về chung một nhà, hãy bàn kỹ chuyện tiền bạc, chỗ ở và kế hoạch con cái. Rõ ràng từ đầu thì bền lâu.'],
+    ['vang','Dê Vàng se duyên','Dê vàng ngậm sợi chỉ hồng,','Buộc đôi tay nhỏ, thong dong trọn đời.','Quẻ hiếm lắm đó! Năm Đinh Mùi duyên ngọt như mứt dừa. Giữ sự chân thành và tôn trọng nhau, hạnh phúc sẽ dài lâu.']
+  ]},
+  cong: {name:'Công việc', icon:'<svg viewBox="0 0 40 40"><rect x="5" y="12" width="30" height="21" rx="3" fill="#b8261b" stroke="#3a2216" stroke-width="2.5"/><path d="M14 12V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3" fill="none" stroke="#3a2216" stroke-width="2.5"/><rect x="5" y="19" width="30" height="4" fill="#f2b632"/><rect x="17" y="17" width="6" height="8" rx="1" fill="#f2b632" stroke="#3a2216" stroke-width="2"/></svg>', items:[
+    ['loc','Việc chạy băng băng','Sáng ra việc chạy băng băng,','Mọi bề gọn gẽ, sếp rằng: tuyệt thay!','Làm việc quan trọng nhất vào đầu buổi sáng, khi đầu óc còn tỉnh táo. Mỗi ngày chốt 3 việc chính là đủ.'],
+    ['loc','Đồng nghiệp hiền hòa','Bàn bên đồng nghiệp hiền hòa,','Chia nhau cái bánh, việc qua nhẹ nhàng.','Sẵn lòng giúp đồng nghiệp khi họ cần và ghi nhận công sức của người khác. Quan hệ tốt giúp việc trôi chảy hơn mọi quy trình.'],
+    ['loc','Ý hay nảy mầm','Đêm qua chợt nghĩ ra hay,','Ghi ngay kẻo mất, mai này thành công.','Ghi ý tưởng vào điện thoại ngay khi nảy ra, cuối tuần xem lại và chọn một ý để làm thử. Làm nhỏ trước rồi mới mở rộng.'],
+    ['loc','Bước chắc đường dài','Đường dài đi bước thong dong,','Mỗi ngày một chút, cuối đông thành tài.','Mỗi ngày dành 30 phút học một kỹ năng cho công việc, như ngoại ngữ hay một công cụ mới. Sau một năm bạn sẽ khác hẳn.'],
+    ['loc','Họp ngắn việc nhanh','Năm nay họp ngắn nhẹ nhàng,','Mười lăm phút gọn, sẵn sàng tan ca.','Cuộc họp nào cũng cần mục tiêu rõ và người chốt việc. Việc gì nhắn tin hay gửi email được thì không cần họp.'],
+    ['loc','Làm hết nghỉ trọn','Làm thì làm hết lòng mình,','Nghỉ thì nghỉ trọn, xinh xinh cuối tuần.','Đặt giờ kết thúc công việc mỗi ngày và giữ đúng. Nghỉ ngơi đủ thì hôm sau mới làm tốt.'],
+    ['dai','Bậc thang thăng tiến','Bậc thang ai bước lên cao,','Đầu xuân thăng chức, ngọt ngào lương tăng.','Năm nay có cơ hội lên vị trí mới. Hãy chủ động nói với cấp trên mong muốn của mình, kèm những kết quả cụ thể đã làm được.'],
+    ['dai','Cả phòng reo vui','Công trình gieo hạt từ đông,','Sang xuân trổ quả, cả phòng reo vui.','Dự án lớn nên chia thành từng mốc nhỏ có hạn chót rõ ràng. Xong mỗi mốc, nhớ ghi nhận công sức cả nhóm.'],
+    ['dai','Mở hàng đắt khách','Mở hàng gặp vía Đinh Mùi,','Khách quen khách lạ đến vui cửa hàng.','Muốn kinh doanh riêng thì bắt đầu nhỏ, thử với khách thật trước khi bỏ nhiều vốn. Ghi sổ thu chi rõ ràng từ ngày đầu.'],
+    ['vang','Dê Vàng đội mũ','Dê vàng đội mũ quan nghè,','Đi đâu cũng được người khoe giỏi giang.','Quẻ hiếm lắm đó! Năm nay sự nghiệp thăng hoa. Thành công rồi thì nhớ nâng đỡ người đi sau, đường sẽ càng rộng.']
+  ]},
+  suc: {name:'Sức khỏe', icon:'<svg viewBox="0 0 40 40"><path d="M20 35C9 30 6 20 9 8c12 0 22 6 22 17 0 4-2 7-4 9" fill="#e09d12" stroke="#3a2216" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 12c6 6 10 13 11 22" fill="none" stroke="#3a2216" stroke-width="2.2" stroke-linecap="round"/><circle cx="29" cy="11" r="5" fill="#e5573f" stroke="#3a2216" stroke-width="2.2"/></svg>', items:[
+    ['loc','Chăn ấm gối êm','Đêm về chăn ấm gối êm,','Ngủ say một giấc, sáng thêm rạng ngời.','Ngủ đủ 7 đến 8 tiếng và đi ngủ cùng một giờ mỗi tối. Cất điện thoại trước khi ngủ 30 phút sẽ dễ ngủ sâu hơn.'],
+    ['loc','Dạo bước quanh hồ','Sớm mai dạo bước quanh hồ,','Gió lành mát rượi, nắng tô má hồng.','Đi bộ nhanh 30 phút mỗi ngày, hoặc đi cầu thang thay thang máy. Vận động đều đặn quan trọng hơn tập thật nặng.'],
+    ['loc','Nước trong da xinh','Mỗi ngày tám cốc nước trong,','Da xinh, người nhẹ, thong dong vui cười.','Để sẵn một bình nước ở bàn làm việc và uống đều trong ngày. Bớt nước ngọt, trà sữa là người nhẹ nhõm hơn hẳn.'],
+    ['loc','Ăn Tết vừa miếng','Bánh chưng, giò lụa, dưa hành,','Ăn vừa đủ miếng, khỏe lành cả xuân.','Tết nhiều món béo, món ngọt: ăn thêm rau, trái cây và uống rượu bia có chừng mực. Đã uống rượu bia thì không lái xe.'],
+    ['loc','Lòng vui nắng xuân','Lòng vui như nắng đầu xuân,','Cười nhiều một chút, mười phần khỏe ra.','Sức khỏe tinh thần cũng quan trọng như thể chất. Khi căng thẳng, hãy tâm sự với người thân hoặc dành thời gian cho sở thích.'],
+    ['loc','Vươn vai cánh chim','Vươn vai như cánh chim bay,','Sáng nào cũng thế, ngày ngày thảnh thơi.','Ngồi làm việc lâu thì cứ mỗi giờ đứng dậy đi lại, vươn vai vài phút. Đặt màn hình ngang tầm mắt để đỡ mỏi cổ.'],
+    ['dai','Trúc xanh giữa đồi','Thân như cây trúc giữa đồi,','Gió xuân lay mãi vẫn ngồi thẳng lưng.','Năm nay thể lực tốt, hợp để bắt đầu một môn thể thao như bơi, chạy bộ hay cầu lông. Giữ đều 3 buổi mỗi tuần.'],
+    ['dai','Phơi phới như hoa','Tinh thần phơi phới như hoa,','Gặp ai cũng thấy vui ra mấy phần.','Tinh thần tốt là nền của sức khỏe. Giữ vài thói quen nhỏ mỗi ngày: đọc sách, ra ngoài trời, gặp gỡ bạn bè.'],
+    ['dai','Sum vầy mâm cơm','Ông bà con cháu sum vầy,','Mâm cơm đủ mặt, những ngày an vui.','Đầu năm là dịp tốt để cả nhà đi khám sức khỏe định kỳ, nhất là ông bà, cha mẹ. Phát hiện sớm thì yên tâm cả năm.'],
+    ['vang','Dê Vàng leo núi','Dê vàng leo đỉnh mây xanh,','Chân vui, lòng nhẹ, khỏe lành quanh năm.','Quẻ hiếm lắm đó! Năm nay khỏe mạnh, tràn đầy năng lượng. Giữ nếp ngủ đủ, ăn uống điều độ và vận động đều để khỏe trọn năm.']
+  ]}
+};
+const KEYS = ['tien','tinh','cong','suc'];
+const TIER = {loc:'Lộc', dai:'Đại Lộc', vang:'Dê Vàng'};
+const TET = Date.UTC(2027,1,5,17,0,0); // 00:00 6/2/2027 giờ Việt Nam
+
+/* ---------- Tiện ích ---------- */
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const SK = 'gieoque-dinhmui-2027';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(SK)) || {}; } catch (e) { saved = {}; }
+const persist = () => { try { localStorage.setItem(SK, JSON.stringify(saved)); } catch (e) {} };
+const today = () => {
+  try { return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); }
+  catch (e) { const d = new Date(Date.now()+7*3600e3); return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0'); }
+};
+const hash = s => { let h = 2166136261 >>> 0; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h,16777619) >>> 0; } h ^= h >>> 13; h = Math.imul(h,0x5bd1e995) >>> 0; h ^= h >>> 15; return h >>> 0; };
+if (!saved.dev) { saved.dev = Math.random().toString(36).slice(2,10); persist(); }
+const dayLog = () => { const d = today(); if (!saved.day || saved.day.d !== d) saved.day = {d, r:{}}; return saved.day.r; };
+
+const toastEl = $('toast'); let toastT;
+const toast = msg => { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2600); };
+
+/* ---------- Chú dê (SVG) ---------- */
+const COL = {
+  thuong:{body:'#fff8ea', shade:'#ead7b2', horn:'#c99f5f', ink:'#3a2216', scarf:'#c0392b'},
+  vang:{body:'#f8cd4f', shade:'#dc9c1d', horn:'#9c5f12', ink:'#3a2216', scarf:'#c0392b'}
+};
+const goat = c => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="400" height="400" aria-hidden="true">
+<ellipse cx="102" cy="188" rx="64" ry="8" fill="${c.ink}" opacity=".16"/>
+<path d="M151 124c9-9 18-5 16 4-1 7-9 8-13 3" fill="${c.body}" stroke="${c.ink}" stroke-width="3" stroke-linejoin="round"/>
+<g fill="${c.body}" stroke="${c.ink}" stroke-width="3"><rect x="70" y="148" width="16" height="34" rx="7"/><rect x="120" y="148" width="16" height="34" rx="7"/></g>
+<g fill="${c.ink}"><rect x="70" y="173" width="16" height="9" rx="4"/><rect x="120" y="173" width="16" height="9" rx="4"/></g>
+<ellipse cx="106" cy="132" rx="52" ry="34" fill="${c.body}" stroke="${c.ink}" stroke-width="3"/>
+<path d="M66 148c18 12 64 12 84-2" fill="none" stroke="${c.shade}" stroke-width="9" stroke-linecap="round"/>
+<g fill="none" stroke="${c.shade}" stroke-width="3" stroke-linecap="round"><path d="M128 118a6 6 0 1 1 7 6"/><path d="M140 136a5 5 0 1 1 6 5"/><path d="M116 140a5 5 0 1 1 6 5"/></g>
+<g fill="none" stroke-linecap="round"><path d="M80 54c-12-18-34-14-35 2-1 11 10 15 16 9" stroke="${c.ink}" stroke-width="13"/><path d="M80 54c-12-18-34-14-35 2-1 11 10 15 16 9" stroke="${c.horn}" stroke-width="7"/>
+<path d="M120 54c12-18 34-14 35 2 1 11-10 15-16 9" stroke="${c.ink}" stroke-width="13"/><path d="M120 54c12-18 34-14 35 2 1 11-10 15-16 9" stroke="${c.horn}" stroke-width="7"/></g>
+<ellipse cx="57" cy="84" rx="21" ry="9" transform="rotate(22 57 84)" fill="${c.body}" stroke="${c.ink}" stroke-width="3"/>
+<ellipse cx="143" cy="84" rx="21" ry="9" transform="rotate(-22 143 84)" fill="${c.body}" stroke="${c.ink}" stroke-width="3"/>
+<ellipse cx="58" cy="85" rx="12" ry="4" transform="rotate(22 58 85)" fill="#f2a08f"/>
+<ellipse cx="142" cy="85" rx="12" ry="4" transform="rotate(-22 142 85)" fill="#f2a08f"/>
+<path d="M100 48c25 0 37 18 37 40 0 21-16 36-37 36S63 109 63 88c0-22 12-40 37-40z" fill="${c.body}" stroke="${c.ink}" stroke-width="3"/>
+<path d="M70 96c4 14 16 24 30 25" fill="none" stroke="${c.shade}" stroke-width="5" stroke-linecap="round"/>
+<path d="M85 53c1-11 10-14 15-7 5-7 14-4 15 7" fill="${c.body}" stroke="${c.ink}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M68 112c19 13 45 13 64 0l4 10c-21 16-51 16-72 0z" fill="${c.scarf}" stroke="${c.ink}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M118 124l12 24-13-1-6-19z" fill="${c.scarf}" stroke="${c.ink}" stroke-width="3" stroke-linejoin="round"/>
+<g fill="#f2b632"><circle cx="82" cy="121" r="2.4"/><circle cx="100" cy="125" r="2.4"/><circle cx="118" cy="121" r="2.4"/></g>
+<path d="M93 124c2 10 5 15 7 17 2-2 5-7 7-17" fill="${c.body}" stroke="${c.ink}" stroke-width="3" stroke-linejoin="round"/>
+<g fill="none" stroke="${c.ink}" stroke-width="3.6" stroke-linecap="round"><path d="M79 86q6-7 12 0"/><path d="M109 86q6-7 12 0"/><path d="M93 104q3.5 4 7 0q3.5 4 7 0"/></g>
+<g fill="#f29a8a" opacity=".85"><circle cx="76" cy="98" r="6"/><circle cx="124" cy="98" r="6"/></g>
+<ellipse cx="100" cy="97" rx="4" ry="2.6" fill="${c.ink}"/>
+</svg>`;
+const goatArt = $('goatArt'), goatMini = $('goatMini');
+const paintGoats = gold => { const g = goat(gold ? COL.vang : COL.thuong); goatArt.innerHTML = g; goatMini.innerHTML = g; };
+paintGoats(false);
+
+/* ---------- Âm thanh ---------- */
+let ac = null, muted = !!saved.muted;
+const setMute = m => { muted = m; saved.muted = m; persist(); document.body.classList.toggle('muted', m); const b = $('mute'); b.setAttribute('aria-pressed', String(m)); b.setAttribute('aria-label', m ? 'Bật âm thanh' : 'Tắt âm thanh'); };
+const ctx = () => {
+  try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { ac = null; }
+  return ac;
+};
+const audio = () => muted ? null : ctx();
+const clack = (t, a) => {
+  const len = Math.floor(a.sampleRate * .05), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/len, 4);
+  const src = a.createBufferSource(); src.buffer = buf;
+  const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1600 + Math.random()*2200; f.Q.value = 6;
+  const g = a.createGain(); g.gain.value = .9;
+  src.connect(f).connect(g).connect(a.destination); src.start(t);
+};
+const rattle = dur => { const a = audio(); if (!a) return; let t = a.currentTime; const end = t + dur; while (t < end) { clack(t, a); t += .045 + Math.random()*.09; } };
+const bell = (freqs, gap) => {
+  const a = audio(); if (!a) return;
+  freqs.forEach((fr, i) => {
+    const t = a.currentTime + i*gap;
+    [1, 2.76, 5.4].forEach((m, k) => {
+      const o = a.createOscillator(), g = a.createGain();
+      o.type = 'sine'; o.frequency.value = fr*m;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22/(k+1), t+.01); g.gain.exponentialRampToValueAtTime(.0001, t+1.6);
+      o.connect(g).connect(a.destination); o.start(t); o.stop(t+1.7);
+    });
+  });
+};
+/* ---------- Nhạc nền: giai điệu ngũ cung tự soạn ---------- */
+// Âm giai Sol–La–Đô–Rê–Mi (điệu Bắc). 0 = nghỉ. Mỗi ô là một móc đơn.
+const MEL = [
+  74,0,76,74, 72,0,69,0,  72,0,74,0, 67,69,72,0,  74,0,76,79, 76,74,72,0,  69,72,69,67, 0,0,0,0,
+  79,0,81,79, 76,0,74,0,  76,79,76,74, 72,0,0,0,  74,76,74,72, 69,0,72,0,  67,0,62,64, 67,0,0,0
+];
+const BASS = [43,48,50,43,52,48,50,43]; // mỗi ô nhịp một nốt gốc
+const BPM = 96, STEP = 60 / BPM / 2;
+const mus = {on: saved.music !== false, timer:null, next:0, i:0, out:null};
+const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+const pluck = (a, t, m, vol, dur, dest = mus.out) => {
+  // tiếng gảy như đàn tranh: vào nhanh, tắt dần, hơi nhấn cao rồi trả về
+  const o1 = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain(), f = a.createBiquadFilter();
+  o1.type = 'triangle'; o2.type = 'sine';
+  o1.frequency.setValueAtTime(hz(m + .35), t); o1.frequency.exponentialRampToValueAtTime(hz(m), t + .06);
+  o2.frequency.setValueAtTime(hz(m + 12), t);
+  f.type = 'lowpass'; f.frequency.setValueAtTime(3200, t); f.frequency.exponentialRampToValueAtTime(900, t + dur);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  const g2 = a.createGain(); g2.gain.value = .25;
+  o1.connect(f); o2.connect(g2).connect(f); f.connect(g).connect(dest);
+  o1.start(t); o2.start(t); o1.stop(t + dur + .05); o2.stop(t + dur + .05);
+};
+const block = (a, t, vol, fr, dest = mus.out) => {
+  // tiếng mõ gỗ
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(fr, t); o.frequency.exponentialRampToValueAtTime(fr * .7, t + .05);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + .09);
+  o.connect(g).connect(dest); o.start(t); o.stop(t + .1);
+};
+const schedule = () => {
+  const a = ac; if (!a) return;
+  while (mus.next < a.currentTime + .2) {
+    const i = mus.i % MEL.length, t = mus.next, beat = i % 8;
+    if (MEL[i]) pluck(a, t, MEL[i], .16, 1.1);
+    if (beat === 0 || beat === 4) pluck(a, t, BASS[Math.floor(i / 8) % 8], .2, 1.4);
+    if (beat === 2 || beat === 6) block(a, t, .18, 1250);
+    if (beat === 7) block(a, t, .07, 1800);
+    mus.i++; mus.next += STEP;
+  }
+};
+const musicPlay = () => {
+  if (!mus.on || muted || mus.timer || document.hidden) return;
+  const a = ctx(); if (!a) return;
+  if (!mus.out) { mus.out = a.createGain(); mus.out.gain.value = .5; mus.out.connect(a.destination); }
+  mus.out.gain.cancelScheduledValues(a.currentTime);
+  mus.out.gain.setValueAtTime(.0001, a.currentTime); mus.out.gain.exponentialRampToValueAtTime(.5, a.currentTime + 1.2);
+  mus.next = a.currentTime + .1;
+  mus.timer = setInterval(schedule, 50); schedule();
+};
+const musicStop = () => {
+  if (!mus.timer) return;
+  clearInterval(mus.timer); mus.timer = null;
+  if (ac && mus.out) { const t = ac.currentTime; mus.out.gain.cancelScheduledValues(t); mus.out.gain.setValueAtTime(mus.out.gain.value, t); mus.out.gain.linearRampToValueAtTime(.0001, t + .3); }
+};
+const duck = sec => { // hạ nhỏ nhạc khi lắc xăm
+  if (!ac || !mus.out || !mus.timer) return;
+  const t = ac.currentTime, gn = mus.out.gain;
+  gn.cancelScheduledValues(t); gn.setValueAtTime(gn.value, t); gn.linearRampToValueAtTime(.12, t + .2);
+  gn.setValueAtTime(.12, t + sec); gn.linearRampToValueAtTime(.5, t + sec + 1.5);
+};
+/* ---------- Nhạc mừng riêng cho quẻ Dê Vàng ---------- */
+const noise = (a, t, dur, vol, type, fr, q, dest) => {
+  const len = Math.max(1, Math.floor(a.sampleRate * dur)), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  src.buffer = buf; f.type = type; f.frequency.value = fr; f.Q.value = q;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  src.connect(f).connect(g).connect(dest); src.start(t);
+};
+const drum = (a, t, vol, dest) => { // trống cái
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(55, t + .22);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + .3);
+  o.connect(g).connect(dest); o.start(t); o.stop(t + .32);
+};
+const cymbal = (a, t, vol, dest) => noise(a, t, 1.4, vol, 'highpass', 5500, .7, dest); // chũm chọe
+const pop = (a, t, vol, dest) => noise(a, t, .06, vol, 'bandpass', 1500 + Math.random() * 1500, 1.2, dest); // pháo
+let fanTimer = null;
+const fanfare = () => {
+  const a = audio(); if (!a) return;
+  const wasPlaying = !!mus.timer; musicStop(); clearTimeout(fanTimer);
+  const out = a.createGain(); out.gain.value = .7; out.connect(a.destination);
+  const t0 = a.currentTime + .05, S = 60 / 132 / 4; // một móc kép
+  // 1. Hồi trống dồn, to dần
+  for (let i = 0; i < 12; i++) drum(a, t0 + i * S * (1 - i * .03), .12 + i * .04, out);
+  const t1 = t0 + 12 * S * .82;
+  cymbal(a, t1, .22, out); drum(a, t1, .7, out);
+  // 2. Chuỗi nốt đi lên như dê leo núi
+  [67, 69, 72, 74, 76, 79, 81, 84].forEach((m, i) => pluck(a, t1 + i * S, m, .2, .7, out));
+  // 3. Giai điệu mừng (móc đơn), có trống và mõ giữ nhịp
+  const t2 = t1 + 9 * S, E = S * 2;
+  const tune = [79,81,79,76, 81,84,81,79, 84,0,81,79, 76,74,76,79];
+  tune.forEach((m, i) => {
+    const t = t2 + i * E;
+    if (m) { pluck(a, t, m, .19, .9, out); pluck(a, t, m - 12, .07, .9, out); }
+    if (i % 4 === 0) drum(a, t, .45, out);
+    if (i % 2 === 1) block(a, t, .16, 1350, out);
+  });
+  // 4. Hợp âm kết, chũm chọe và pháo nổ lẹt đẹt
+  const t3 = t2 + tune.length * E;
+  [55, 67, 74, 79, 86].forEach((m, i) => pluck(a, t3 + i * .025, m, .18, 2.2, out));
+  drum(a, t3, .8, out); cymbal(a, t3, .3, out);
+  for (let i = 0; i < 16; i++) pop(a, t3 + .15 + Math.random() * 1.6, .25 + Math.random() * .3, out);
+  setTimeout(() => confetti(), (t3 - a.currentTime) * 1000);
+  // 5. Xong thì trả lại nhạc nền
+  fanTimer = setTimeout(() => { out.disconnect(); if (wasPlaying) musicPlay(); }, (t3 - a.currentTime + 2.4) * 1000);
+};
+const setMusic = on => {
+  mus.on = on; saved.music = on; persist();
+  document.body.classList.toggle('nomusic', !on);
+  const b = $('music'); b.setAttribute('aria-pressed', String(!on)); b.setAttribute('aria-label', on ? 'Tắt nhạc nền' : 'Bật nhạc nền');
+  on ? musicPlay() : musicStop();
+};
+document.body.classList.toggle('nomusic', !mus.on);
+$('music').setAttribute('aria-label', mus.on ? 'Tắt nhạc nền' : 'Bật nhạc nền');
+$('music').setAttribute('aria-pressed', String(!mus.on));
+$('music').addEventListener('click', () => { if (muted) { setMute(false); setMusic(true); } else setMusic(!mus.on); });
+// Trình duyệt chỉ cho phát âm thanh sau lần chạm đầu tiên
+const firstTouch = () => { musicPlay(); };
+document.addEventListener('pointerdown', firstTouch, {once:true});
+document.addEventListener('keydown', firstTouch, {once:true});
+document.addEventListener('visibilitychange', () => { document.hidden ? musicStop() : musicPlay(); });
+
+setMute(muted);
+$('mute').addEventListener('click', () => { setMute(!muted); if (muted) musicStop(); else { bell([880], 0); musicPlay(); } });
+
+/* ---------- Đếm ngược ---------- */
+const tick = () => {
+  let ms = TET - Date.now();
+  if (ms <= 0) { $('count').hidden = true; $('countNote').textContent = 'Năm mới Đinh Mùi đã đến. Chúc mừng năm mới!'; return false; }
+  const s = Math.floor(ms/1000), pad = n => String(n).padStart(2,'0');
+  $('cd-d').textContent = pad(Math.floor(s/86400)); $('cd-h').textContent = pad(Math.floor(s%86400/3600));
+  $('cd-m').textContent = pad(Math.floor(s%3600/60)); $('cd-s').textContent = pad(s%60);
+  return true;
+};
+if (tick()) { const cdTimer = setInterval(() => { if (!tick()) clearInterval(cdTimer); }, 1000); }
+
+/* ---------- Trạng thái & màn hình ---------- */
+const st = {step:'intro', topic:null, busy:false};
+const nameIn = $('name');
+nameIn.value = saved.name || '';
+const who = () => nameIn.value.trim();
+const show = step => {
+  st.step = step;
+  document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s.id === 's-'+step));
+  document.body.classList.toggle('res', step === 'result');
+  if (step !== 'result') { document.body.classList.remove('gold'); paintGoats(false); }
+  if (step === 'topic') renderTopics();
+  if (step === 'shake') resetTube();
+  window.claude?.hot?.snapshot?.(() => ({step:st.step, topic:st.topic}));
+};
+
+const renderTopics = () => {
+  const log = dayLog(), n = who();
+  $('topicTitle').textContent = n ? `${n} muốn hỏi chuyện gì?` : 'Bạn muốn hỏi chuyện gì?';
+  $('topics').innerHTML = KEYS.map(k => {
+    const done = log[k] != null;
+    return `<button class="topic${done?' done':''}" type="button" data-topic="${k}">${TOPICS[k].icon}<span><b>${TOPICS[k].name}</b><small>${done ? 'Đã gieo · xem lại' : 'Chưa gieo'}</small></span></button>`;
+  }).join('');
+};
+
+$('introForm').addEventListener('submit', e => {
+  e.preventDefault(); saved.name = who(); persist(); audio(); show('topic');
+});
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]'); if (go) { show(go.dataset.go); return; }
+  const tp = e.target.closest('[data-topic]'); if (tp) pickTopic(tp.dataset.topic);
+});
+
+/* ---------- Cảm biến lắc ---------- */
+let motionReady = false, motionAsked = false, last = null, energy = 0, lastT = 0;
+const onMotion = e => {
+  const a = e.accelerationIncludingGravity || e.acceleration; if (!a || a.x == null) return;
+  motionReady = true;
+  if (st.step !== 'shake' || st.busy) return;
+  const m = Math.hypot(a.x, a.y, a.z || 0), now = Date.now();
+  if (last != null) {
+    energy = Math.max(0, energy - (now - lastT) / 400);
+    if (Math.abs(m - last) > 11) energy += 1;
+    if (energy >= 4) { energy = 0; draw(); }
+  }
+  last = m; lastT = now;
+};
+const askMotion = () => {
+  if (motionAsked) return; motionAsked = true;
+  const D = window.DeviceMotionEvent; if (!D) return;
+  const listen = () => window.addEventListener('devicemotion', onMotion);
+  if (typeof D.requestPermission === 'function') D.requestPermission().then(r => { if (r === 'granted') listen(); }).catch(() => {});
+  else listen();
+};
+const touchy = matchMedia('(pointer: coarse)').matches;
+
+const pickTopic = k => {
+  st.topic = k; audio();
+  if (touchy) askMotion(); // xin quyền ngay trong lần bấm (iOS)
+  const log = dayLog();
+  if (log[k] != null) { showResult(k, log[k], true); return; }
+  $('shakeTitle').textContent = 'Gieo quẻ ' + TOPICS[k].name.toLowerCase();
+  show('shake');
+  setTimeout(() => {
+    $('hintText').textContent = (touchy && window.DeviceMotionEvent) ? 'Lắc nhẹ điện thoại vài cái, hoặc chạm vào ống xăm.' : 'Chạm vào ống xăm hoặc bấm nút bên dưới để gieo.';
+  }, 50);
+};
+
+/* ---------- Gieo ---------- */
+const tube = $('tube');
+const resetTube = () => { tube.classList.remove('shake','out','landed'); st.busy = false; };
+const choose = k => {
+  const seed = today() + '|' + k + '|' + (who().toLowerCase() || saved.dev);
+  const r = hash(seed) / 4294967296, r2 = hash(seed + '#lộc');
+  const tier = r < .05 ? 'vang' : r < .30 ? 'dai' : 'loc';
+  const pool = TOPICS[k].items.map((it, i) => it[0] === tier ? i : -1).filter(i => i >= 0);
+  return pool[r2 % pool.length];
+};
+const draw = () => {
+  if (st.busy || st.step !== 'shake' || !st.topic) return;
+  st.busy = true;
+  const k = st.topic, log = dayLog();
+  if (log[k] == null) { log[k] = choose(k); persist(); }
+  const idx = log[k];
+  if (navigator.vibrate) try { navigator.vibrate([40,40,40,40,60]); } catch (e) {}
+  const fast = reduce.matches;
+  duck(fast ? 1.5 : 3.5);
+  rattle(fast ? .4 : 1.3);
+  tube.classList.add('shake');
+  setTimeout(() => {
+    tube.classList.remove('shake'); tube.classList.add('out');
+    setTimeout(() => tube.classList.add('landed'), fast ? 0 : 420);
+    setTimeout(() => { const a = audio(); if (a) clack(a.currentTime, a); }, fast ? 0 : 750);
+    setTimeout(() => showResult(k, idx, false), fast ? 300 : 1150);
+  }, fast ? 300 : 1300);
+};
+tube.addEventListener('click', () => { if (st.step === 'shake') draw(); else if (st.step === 'topic' || st.step === 'intro') toast('Chọn chủ đề trước rồi hãy gieo nhé!'); });
+tube.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tube.click(); } });
+$('drawBtn').addEventListener('click', draw);
+
+/* ---------- Kết quả ---------- */
+let cur = null;
+const showResult = (k, idx, again) => {
+  const it = TOPICS[k].items[idx], [tier, name, l1, l2, adv] = it, num = KEYS.indexOf(k)*10 + idx + 1;
+  cur = {k, idx, tier, name, l1, l2, adv, num};
+  st.topic = k;
+  show('result');
+  const n = who();
+  $('greet').textContent = n ? `Quẻ đầu năm của ${n}` : 'Quẻ đầu năm của bạn';
+  const seal = $('seal'); seal.textContent = TIER[tier]; seal.className = 'seal disp ' + tier;
+  $('meta').textContent = `Quẻ số ${String(num).padStart(2,'0')} · ${TOPICS[k].name}`;
+  $('qname').textContent = name;
+  $('poem').innerHTML = '';
+  [l1, l2].forEach(l => { const s = document.createElement('span'); s.textContent = l; $('poem').appendChild(s); });
+  $('advice').textContent = adv;
+  $('again').hidden = !again;
+  const gold = tier === 'vang';
+  document.body.classList.toggle('gold', gold);
+  paintGoats(gold);
+  if (!again) {
+    if (gold) { fanfare(); confetti(); }
+    else bell(tier === 'dai' ? [880, 1175] : [988], .16);
+  }
+  document.querySelector('main').scrollTop = 0;
+};
+const confetti = () => {
+  if (reduce.matches) return;
+  for (let i = 0; i < 36; i++) {
+    const c = document.createElement('span'); c.className = 'coin';
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.setProperty('--s', (14 + Math.random()*16) + 'px');
+    c.style.setProperty('--d', (2.2 + Math.random()*1.8) + 's');
+    c.style.setProperty('--w', (Math.random()*1.2) + 's');
+    c.style.setProperty('--x', (Math.random()*120 - 60) + 'px');
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5500);
+  }
+};
+
+/* ---------- Ảnh quẻ 1080x1920 ---------- */
+const wrap = (g, text, max) => {
+  const words = text.split(' '), lines = []; let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > max && line) { lines.push(line); line = w; } else line = t; }
+  if (line) lines.push(line); return lines;
+};
+const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+const makeImage = async () => {
+  try { await Promise.all(['64px Pattaya','600 40px "Be Vietnam Pro"','italic 600 40px "Be Vietnam Pro"','400 40px "Be Vietnam Pro"','800 40px "Be Vietnam Pro"'].map(f => document.fonts.load(f))); } catch (e) {}
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'), gold = cur.tier === 'vang';
+  const RED = '#b8261b', INK = '#2e1a10', GOLD = '#e09d12', SOFT = '#6e4c33', DISP = 'Pattaya, cursive', BODY = '"Be Vietnam Pro", sans-serif';
+  // nền giấy dó
+  g.fillStyle = gold ? '#fbedc4' : '#f6ead0'; g.fillRect(0, 0, W, H);
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  g.strokeStyle = 'rgba(110,76,51,.08)'; g.lineWidth = 2;
+  for (let i = 0; i < 420; i++) { const x = rnd()*W, y = rnd()*H, l = 10 + rnd()*40, a = rnd()*Math.PI; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a)*l, y + Math.sin(a)*l); g.stroke(); }
+  // dải đỏ trên & dưới
+  g.fillStyle = RED; g.fillRect(0, 0, W, 300); g.fillRect(0, H - 170, W, 170);
+  g.fillStyle = RED;
+  for (let x = 0; x < W + 40; x += 40) { g.beginPath(); g.arc(x + 20, 300, 18, 0, Math.PI); g.fill(); g.beginPath(); g.arc(x + 20, H - 170, 18, Math.PI, 0); g.fill(); }
+  // khung
+  g.strokeStyle = GOLD; g.lineWidth = 6; g.strokeRect(40, 40, W - 80, H - 80);
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.fillStyle = '#fff3d6'; g.font = `64px ${DISP}`; g.fillText('Gieo quẻ đầu năm', W/2, 150);
+  g.fillStyle = '#f6c94a'; g.font = `92px ${DISP}`; g.fillText('Đinh Mùi 2027', W/2, 255);
+  // tên
+  const n = who();
+  g.fillStyle = SOFT; g.font = `600 40px ${BODY}`; g.fillText(n ? `Quẻ của ${n}` : 'Quẻ đầu năm của bạn', W/2, 410);
+  // con dấu
+  const cx = W/2, cy = 600, R = 140;
+  if (gold) {
+    g.save(); g.translate(cx, cy); g.strokeStyle = 'rgba(224,157,18,.55)'; g.lineWidth = 10;
+    for (let i = 0; i < 24; i++) { g.rotate(Math.PI/12); g.beginPath(); g.moveTo(R + 18, 0); g.lineTo(R + 70, 0); g.stroke(); }
+    g.restore();
+    const gr = g.createLinearGradient(cx - R, cy - R, cx + R, cy + R); gr.addColorStop(0, '#ffd75e'); gr.addColorStop(1, '#e09d12'); g.fillStyle = gr;
+  } else g.fillStyle = RED;
+  g.beginPath(); g.arc(cx, cy, R, 0, Math.PI*2); g.fill();
+  g.strokeStyle = gold ? '#fff3c0' : '#f6d58a'; g.lineWidth = 6; g.beginPath(); g.arc(cx, cy, R - 16, 0, Math.PI*2); g.stroke();
+  g.save(); g.translate(cx, cy); g.rotate(-0.1);
+  g.fillStyle = gold ? '#7a170f' : '#fff3d6'; g.font = `${cur.tier === 'loc' ? 96 : 72}px ${DISP}`; g.textBaseline = 'middle'; g.fillText(TIER[cur.tier], 0, 6);
+  g.restore(); g.textBaseline = 'alphabetic';
+  // tiêu đề quẻ
+  g.fillStyle = SOFT; g.font = `600 38px ${BODY}`; g.fillText(`Quẻ số ${String(cur.num).padStart(2,'0')} · ${TOPICS[cur.k].name}`, W/2, 830);
+  g.fillStyle = RED; g.font = `80px ${DISP}`; g.fillText(cur.name, W/2, 935);
+  // thơ
+  g.strokeStyle = GOLD; g.lineWidth = 4;
+  g.beginPath(); g.moveTo(180, 990); g.lineTo(W - 180, 990); g.stroke();
+  g.fillStyle = INK; g.font = `italic 600 50px ${BODY}`;
+  let y = 1075;
+  for (const l of [cur.l1, cur.l2]) for (const ln of wrap(g, l, W - 200)) { g.fillText(ln, W/2, y); y += 72; }
+  g.beginPath(); g.moveTo(180, y - 20); g.lineTo(W - 180, y - 20); g.stroke();
+  // dê và bong bóng lời khuyên
+  const top = Math.max(y + 60, 1300);
+  try { const img = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(goat(gold ? COL.vang : COL.thuong))); g.drawImage(img, 70, top + 40, 330, 330); } catch (e) {}
+  g.font = `400 38px ${BODY}`; g.textAlign = 'left';
+  const bl = wrap(g, 'Dê nhắn: ' + cur.adv, 560), bx = 400, bw = 620, bh = Math.max(220, bl.length*54 + 60), by = top;
+  g.fillStyle = '#fff9ec'; g.strokeStyle = '#dcc596'; g.lineWidth = 5;
+  g.beginPath(); g.roundRect ? g.roundRect(bx, by, bw, bh, 36) : g.rect(bx, by, bw, bh); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(bx + 4, by + bh - 70); g.lineTo(bx - 40, by + bh - 10); g.lineTo(bx + 4, by + bh - 30); g.closePath(); g.fill();
+  g.fillStyle = INK; let ty = by + 70;
+  bl.forEach((ln, i) => { if (i === 0) { g.fillStyle = RED; g.font = `800 38px ${BODY}`; g.fillText('Dê nhắn:', bx + 30, ty); const w = g.measureText('Dê nhắn: ').width; g.fillStyle = INK; g.font = `400 38px ${BODY}`; g.fillText(ln.slice(9), bx + 30 + w, ty); } else g.fillText(ln, bx + 30, ty); ty += 54; });
+  // chân trang
+  g.textAlign = 'center'; g.fillStyle = '#fff3d6'; g.font = `600 36px ${BODY}`; g.fillText('Rủ bạn gieo cùng nhé!', W/2, H - 95);
+  g.font = `400 28px ${BODY}`; g.fillText('Quẻ vui, không phải lời tiên đoán', W/2, H - 50);
+  return c;
+};
+
+let shotBlob = null, shotUrl = '';
+const modal = $('modal');
+const openModal = () => { modal.classList.add('on'); $('closeModal').focus(); };
+const closeModal = () => { modal.classList.remove('on'); $('saveBtn').focus(); };
+$('closeModal').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('on')) closeModal(); });
+
+$('saveBtn').addEventListener('click', async () => {
+  if (!cur) return;
+  const b = $('saveBtn'); b.disabled = true; toast('Đang vẽ ảnh quẻ…');
+  try {
+    const c = await makeImage();
+    shotBlob = await new Promise(ok => c.toBlob(ok, 'image/png'));
+    if (shotUrl) URL.revokeObjectURL(shotUrl);
+    shotUrl = URL.createObjectURL(shotBlob);
+    $('shot').src = shotUrl; $('dl').href = shotUrl;
+    const file = new File([shotBlob], 'que-dinh-mui-2027.png', {type:'image/png'});
+    $('shareImg').hidden = !(navigator.canShare && navigator.canShare({files:[file]}));
+    openModal(); toastEl.classList.remove('on');
+  } catch (e) { toast('Chưa vẽ được ảnh, bạn thử lại nhé.'); }
+  b.disabled = false;
+});
+// Trong trình xem Claude, tải file phải đi qua capability "downloads"; ở web thường dùng link tải.
+let dlNs = null;
+try { window.claude?.use?.('downloads')?.then(n => { dlNs = n; }).catch(() => {}); } catch (e) {}
+$('dl').addEventListener('click', async e => {
+  if (!dlNs || !shotBlob) return;
+  e.preventDefault();
+  try { await dlNs.save({filename:'que-dinh-mui-2027.png', data:shotBlob}); toast('Đã lưu ảnh quẻ!'); }
+  catch (err) { if (err?.code !== 'declined') toast('Chưa tải được, bạn nhấn giữ vào ảnh để lưu nhé.'); }
+});
+$('shareImg').addEventListener('click', async () => {
+  try { await navigator.share({files:[new File([shotBlob], 'que-dinh-mui-2027.png', {type:'image/png'})], title:'Quẻ đầu năm Đinh Mùi 2027'}); }
+  catch (e) { if (e.name !== 'AbortError') toast('Máy chưa hỗ trợ gửi ảnh, bạn lưu ảnh rồi gửi nhé.'); }
+});
+
+// Khi đưa lên hosting, điền địa chỉ trang vào đây để link chia sẻ luôn đúng, ví dụ 'https://gieoque.vn/'
+const SITE_URL = '';
+const link = () => SITE_URL || location.href.split('#')[0];
+const copy = async text => {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  try { const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); t.remove(); return ok; } catch (e) { return false; }
+};
+$('shareBtn').addEventListener('click', async () => {
+  const text = cur ? `Mình vừa gieo được quẻ ${TIER[cur.tier]} (${TOPICS[cur.k].name}) đầu năm Đinh Mùi 2027! Gieo thử xem năm mới của bạn thế nào:` : 'Gieo quẻ đầu năm Đinh Mùi 2027 cùng mình nhé:';
+  if (navigator.share) {
+    try { await navigator.share({title:'Gieo quẻ Đinh Mùi 2027', text, url:link()}); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  toast(await copy(text + ' ' + link()) ? 'Đã sao chép lời mời và đường link, dán gửi bạn bè nhé!' : 'Hãy sao chép đường link trên thanh địa chỉ để gửi bạn nhé.');
+});
+
+// Facebook chỉ nhận link: chép sẵn lời quẻ để người chơi dán vào bài đăng
+const fbBtn = $('fbBtn');
+const fbHref = () => 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link());
+fbBtn.href = fbHref();
+fbBtn.addEventListener('click', () => {
+  fbBtn.href = fbHref();
+  if (!cur) return;
+  const text = `Quẻ đầu năm Đinh Mùi 2027 của mình: ${TIER[cur.tier]} – ${cur.name} (${TOPICS[cur.k].name})\n"${cur.l1} ${cur.l2}"\nDê nhắn: ${cur.adv}\nGieo thử tại: ${link()}`;
+  copy(text).then(ok => toast(ok ? 'Đã chép lời quẻ, dán vào bài đăng Facebook nhé!' : 'Đang mở Facebook…'));
+});
+
+/* ---------- Khởi động ---------- */
+const start = d => {
+  if (d && d.step === 'result' && d.topic && dayLog()[d.topic] != null) showResult(d.topic, dayLog()[d.topic], true);
+  else if (d && (d.step === 'topic' || d.step === 'shake')) show('topic');
+};
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
